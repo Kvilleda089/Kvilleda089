@@ -25,7 +25,7 @@ Soy **Kevin Villeda**, Ingeniero en Sistemas y desarrollador full stack, con 4 a
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=react,angular,ts,js,reactnative,bootstrap,java,spring,nestjs,nodejs,py,fastapi,cs,postgres,mysql,mongodb,redis,docker,kafka,aws,gcp,git,idea,vscode&theme=dark" />
+<img src="https://skillicons.dev/icons?i=react,nextjs,angular,ts,js,reactnative,tailwind,bootstrap,vite,java,spring,nestjs,nodejs,py,fastapi,cs,prisma,postgres,mysql,mongodb,redis,kafka,docker,aws,gcp,azure,githubactions,git,jest,idea,vscode&theme=dark&perline=11" />
 
 </div>
 
@@ -37,8 +37,9 @@ Soy **Kevin Villeda**, Ingeniero en Sistemas y desarrollador full stack, con 4 a
 
 **Frontend**
 ```
-React · Angular · TypeScript
-JavaScript · React Native · Bootstrap
+React · Next.js · Angular · React Native
+TypeScript · JavaScript · Vite
+Tailwind CSS · Bootstrap
 ```
 
 **Backend**
@@ -50,17 +51,20 @@ NestJS / Node.js · Python (FastAPI) · C#
 </td>
 <td valign="top" width="50%">
 
-**Bases de datos**
+**Bases de datos & ORM**
 ```
 PostgreSQL · MariaDB · MySQL
 Oracle · MongoDB · Redis
+Prisma · SQLAlchemy
 ```
 
 **Herramientas & prácticas**
 ```
-Docker · Microservicios · Kafka · BullMQ
-AWS S3 · Google Cloud Run · GIT · SCRUM
-UML/C4 · JUnit
+Docker · GitHub Actions (CI/CD) · Git
+Azure · Google Cloud Run · AWS S3
+Microservicios · CQRS · Kafka · BullMQ
+JUnit · Jest · Pytest
+SCRUM · UML/C4
 UiPath (RPA) · Creatio (BPM)
 ```
 
@@ -224,176 +228,3 @@ Plataforma para **gestionar archivos de forma segura**, con acceso según el rol
   <img src="assets/projects/secure-file-platform-web/despliegue-web.svg" width="80%" alt="Diagrama de despliegue de Secure File Platform Web"/>
 </p>
 <p align="center">
-  <sub>Despliegue: imagen en dos etapas y publicación mediante el Caddy de la API</sub>
-</p>
-
-</td>
-</tr>
-</table>
-
-<br/>
-
-## 🧩 Servicios reutilizables
-
-Microservicios independientes del sistema de reservas. Cada uno se consume por **HTTP con API key**, así que cualquier otro proyecto (incluido el de reservas) puede integrarlos sin tocar su código.
-
-<table align="center">
-<tr>
-<td width="100%">
-
-### 🔔 Notify Hub
-
-Microservicio de notificaciones por **email y SMS**. Recibe la solicitud por HTTP, la guarda en base de datos, la encola y la envía en segundo plano con reintentos automáticos. Es **multi-tenant**: cada aplicación cliente es un *Project* con sus propias API keys.
-
-- **Idempotencia** con `Idempotency-Key`: reenviar la misma petición no duplica el mensaje.
-- **Envío asíncrono** con BullMQ + Redis: 3 intentos con backoff exponencial.
-- **Historial de intentos** (`DeliveryAttempt`) con proveedor, estado y error de cada envío.
-- **Reenvío manual** de notificaciones enviadas o fallidas.
-- **Proveedores intercambiables**: Resend (email) e Infobip o *mock* (SMS); agregar uno nuevo no toca el resto del código.
-- Autenticación por **API key** (clientes) y **token de administrador** (gestión de proyectos).
-
-<img src="https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white" />
-<img src="https://img.shields.io/badge/CQRS-4B0082?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white" />
-<img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" />
-<img src="https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white" />
-<img src="https://img.shields.io/badge/BullMQ-FF6B6B?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
-<img src="https://img.shields.io/badge/Google_Cloud_Run-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white" />
-<img src="https://img.shields.io/badge/Jest-C21325?style=for-the-badge&logo=jest&logoColor=white" />
-
-<br/><br/>
-
-<a href="https://github.com/Kvilleda089/notify-hub">
-  <img src="https://img.shields.io/badge/Ver_repositorio-181717?style=for-the-badge&logo=github&logoColor=white" />
-</a>
-
-<br/><br/>
-
-#### 📐 Diagramas
-
-
-<p align="center">
-  <img src="assets/projects/notify-hub/arquitectura-notify-hub.svg" width="80%" alt="Arquitectura de Notify Hub"/>
-</p>
-<p align="center">
-  <sub>Arquitectura: API, cola con Redis, worker y proveedores de envío</sub>
-</p>
-
-<br/>
-
-#### 🔧 Despliegue
-
-Notify Hub se despliega en **Google Cloud Run** (región `us-east1`) directamente desde el código fuente: **Cloud Build** construye la imagen con el `Dockerfile` y crea una nueva revisión del servicio en cada despliegue.
-
-- **Secretos** (base de datos, Redis, tokens y credenciales de Resend e Infobip) guardados en **Secret Manager** e inyectados como variables de entorno al iniciar la revisión; ninguna credencial viaja en el comando de despliegue ni en el repositorio.
-- **Base de datos** PostgreSQL en **Neon** y **Redis Cloud** para la cola de BullMQ.
-- **API y worker en el mismo proceso**, con una instancia fija (`min-instances 1`) y CPU siempre asignada (`no-cpu-throttling`), para que la cola siga procesándose aunque no lleguen peticiones.
-- **Proveedores externos**: Resend para email e Infobip para SMS.
-
-<p align="center">
-  <img src="assets/projects/notify-hub/notify_hub_diagrama_despliegue.svg" width="80%" alt="Diagrama de despliegue de Notify Hub en Google Cloud Run"/>
-</p>
-<p align="center">
-  <sub>Despliegue: apps cliente, Cloud Run, Secret Manager y servicios externos</sub>
-</p>
-
-<br/>
-
-<p align="center">
-  <img src="assets/projects/notify-hub/notify_hub_flujo_de_build.svg" width="80%" alt="Flujo de build y despliegue de Notify Hub"/>
-</p>
-<p align="center">
-  <sub>Flujo de despliegue: terminal, Cloud Build y nueva revisión en Cloud Run</sub>
-</p>
-
-</td>
-</tr>
-</table>
-
-<br/>
-
-<table align="center">
-<tr>
-<td width="100%">
-
-### 🧾 PDF Receipts Manager
-
-Servicio centralizado que **convierte HTML en PDF**, le asigna un **número correlativo por proyecto**, lo guarda en **S3** y registra sus metadatos en **PostgreSQL**. Los proyectos consumidores envían el HTML ya armado y reciben el número de documento y una URL prefirmada para descargar el PDF.
-
-- Generación de PDF desde HTML con **WeasyPrint**.
-- Numeración independiente por proyecto (`PREFIJO-000001`, `PREFIJO-000002`, …).
-- Almacenamiento en **S3** (LocalStack en desarrollo) con URLs prefirmadas de 1 hora.
-- Autenticación por **API Key**; en base de datos solo se guarda el hash SHA-256.
-- **Aislamiento por proyecto**: un proyecto no puede consultar documentos de otro.
-- **Protección contra SSRF**: el HTML solo carga recursos `data:` o de dominios autorizados.
-- **CLI** para crear, listar y revocar API Keys.
-
-<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-<img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
-<img src="https://img.shields.io/badge/SQLAlchemy-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white" />
-<img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" />
-<img src="https://img.shields.io/badge/AWS_S3-569A31?style=for-the-badge&logo=amazons3&logoColor=white" />
-<img src="https://img.shields.io/badge/LocalStack-000000?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
-<img src="https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" />
-
-<br/><br/>
-
-<a href="https://github.com/Kvilleda089/pdf-receipts-manager">
-  <img src="https://img.shields.io/badge/Ver_repositorio-181717?style=for-the-badge&logo=github&logoColor=white" />
-</a>
-
-<br/><br/>
-
-#### 📐 Diagramas
-
-<p align="center">
-  <img src="assets/projects/pdf-receipts-manager/arquitectura.svg" width="80%" alt="Arquitectura de PDF Receipts Manager"/>
-</p>
-<p align="center">
-  <sub>Arquitectura: API, renderer, storage en S3 y base de datos</sub>
-</p>
-<!-- ESPACIO PARA DESPLIEGUE — PDF Receipts Manager (se integra más adelante) -->
-
-</td>
-</tr>
-</table>
-
-<br/>
-
-## 📊 Estadísticas
-
-<div align="center">
-
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=Kvilleda089&theme=tokyonight&hide_border=true" />
-
-<br/><br/>
-
-<img src="https://raw.githubusercontent.com/Kvilleda089/Kvilleda089/output/github-contribution-grid-snake.svg" alt="Gráfico de contribuciones animado" />
-
-</div>
-
-<br/>
-
-## 📬 Contacto
-
-<div align="center">
-
-<a href="https://www.linkedin.com/in/kevin-trujillo-2222521a8/">
-  <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
-</a>
-<a href="mailto:struj3884@gmail.com">
-  <img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" />
-</a>
-
-</div>
-
-<br/>
-
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=100&section=footer" width="100%"/>
-
-</div>
- 
