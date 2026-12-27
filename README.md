@@ -142,6 +142,97 @@ Interfaz web construida con **Next.js (App Router)**, organizada por features (a
 
 <br/>
 
+<table align="center">
+<tr>
+<td width="100%">
+
+### 🔐 Secure File Platform
+
+Plataforma para **gestionar archivos de forma segura**, con acceso según el rol y el área de cada usuario. Permite subir, buscar, ver, descargar y eliminar archivos, y guarda un historial de accesos y operaciones.
+
+- **Permisos por rol y área**: estándar, jefe de área, gerente y administrador.
+- **Sesión en cookie `HttpOnly`** de 8 horas; en base de datos solo se guarda el hash del token.
+- **Contraseñas con argon2** y bloqueo de 30 minutos tras 5 intentos fallidos.
+- **Validación del contenido real** de cada archivo (PDF, PNG, JPG, DOCX y XLSX, hasta 20 MB).
+- **Auditoría** de inicios de sesión, cargas, descargas, eliminaciones y accesos denegados.
+
+#### ⚙️ API (secure-file-platform-api)
+
+<img src="https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white" />
+<img src="https://img.shields.io/badge/CQRS-4B0082?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white" />
+<img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" />
+<img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
+<img src="https://img.shields.io/badge/Caddy-1F88C0?style=for-the-badge&logo=caddy&logoColor=white" />
+<img src="https://img.shields.io/badge/Azure-0078D4?style=for-the-badge" />
+<img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" />
+<img src="https://img.shields.io/badge/Jest-C21325?style=for-the-badge&logo=jest&logoColor=white" />
+
+<br/><br/>
+
+<a href="https://github.com/Kvilleda089/secure-file-platform-api">
+  <img src="https://img.shields.io/badge/Ver_repositorio-181717?style=for-the-badge&logo=github&logoColor=white" />
+</a>
+
+<br/><br/>
+
+<p align="center">
+  <img src="assets/projects/secure-file-platform-api/arquitectura-api.svg" width="80%" alt="Arquitectura de Secure File Platform API"/>
+</p>
+<p align="center">
+  <sub>Arquitectura: guards, controllers, CQRS, políticas de acceso, base de datos y almacenamiento</sub>
+</p>
+
+<br/>
+
+<p align="center">
+  <img src="assets/projects/secure-file-platform-api/despliegue-api.svg" width="80%" alt="Diagrama de despliegue de Secure File Platform API"/>
+</p>
+<p align="center">
+  <sub>Despliegue: GitHub Actions, VM de Azure, Docker Compose y volúmenes</sub>
+</p>
+
+<br/>
+
+#### 🖥️ Frontend (secure-file-platform-web)
+
+<img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=white" />
+<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
+<img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" />
+<img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
+<img src="https://img.shields.io/badge/Caddy-1F88C0?style=for-the-badge&logo=caddy&logoColor=white" />
+<img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" />
+
+<br/><br/>
+
+<a href="https://github.com/Kvilleda089/secure-file-platform-web">
+  <img src="https://img.shields.io/badge/Ver_repositorio-181717?style=for-the-badge&logo=github&logoColor=white" />
+</a>
+
+<br/><br/>
+
+<p align="center">
+  <img src="assets/projects/secure-file-platform-web/arquitectura-web.svg" width="80%" alt="Arquitectura de Secure File Platform Web"/>
+</p>
+<p align="center">
+  <sub>Arquitectura: rutas protegidas, features, hooks compartidos y cliente de la API</sub>
+</p>
+
+<br/>
+
+<p align="center">
+  <img src="assets/projects/secure-file-platform-web/despliegue-web.svg" width="80%" alt="Diagrama de despliegue de Secure File Platform Web"/>
+</p>
+<p align="center">
+  <sub>Despliegue: imagen en dos etapas y publicación mediante el Caddy de la API</sub>
+</p>
+
+</td>
+</tr>
+</table>
+
+<br/>
+
 ## 🧩 Servicios reutilizables
 
 Microservicios independientes del sistema de reservas. Cada uno se consume por **HTTP con API key**, así que cualquier otro proyecto (incluido el de reservas) puede integrarlos sin tocar su código.
@@ -305,3 +396,4 @@ Servicio centralizado que **convierte HTML en PDF**, le asigna un **número corr
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=100&section=footer" width="100%"/>
 
 </div>
+ 
